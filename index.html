@@ -3087,18 +3087,20 @@ function sjMeanA(a){return sjMean(a);}
 function sjCV(arr){var n=arr.length;var mu=arr.reduce(function(s,x){return s+x;},0)/n;var sd=Math.sqrt(arr.reduce(function(s,x){return s+(x-mu)*(x-mu);},0)/(n-1));return {mu:mu,cv:sd/mu*100};}
 function sjNum(a){return (a||[]).map(Number).filter(function(x){return !isNaN(x);});}
 // Asymmetrie: positiv = rechts drückt mehr, also links schwächer
-function sjAsym(arr){
+// Grenzen: Abstoss gelb ab 8 %, rot ab 12 %. Bremsen gelb ab 12 %, rot ab 20 % oder zweimal in Folge über 15 % zur gleichen Seite.
+function sjAsym(arr,kind){
   var v=sjNum(arr);if(!v.length)return null;
   var mu=v.reduce(function(s,x){return s+x;},0)/v.length;
   var pos=v.filter(function(x){return x>0;}).length,neg=v.filter(function(x){return x<0;}).length;
   var gleich=Math.max(pos,neg)>=Math.ceil(0.75*v.length);
   var p=Math.abs(mu);var side=mu>0?'li':'re';
-  var befund=gleich&&p>=10;
-  return {pct:p,side:side,befund:befund,lvl:befund?(p>15?'rot':'gelb'):'gruen',gleich:gleich};
+  var g=kind==='br'?12:8,r=kind==='br'?20:12;
+  var befund=gleich&&p>=g;
+  return {pct:p,side:side,befund:befund,lvl:befund?(p>=r?'rot':'gelb'):'gruen',gleich:gleich};
 }
 function sjStats(id){
   var all=sjEntries(id);
-  var ent=all.filter(sjPl).map(function(e){return {e:e,m:sjMean(e.v),h:sjMean(e.werte),r:sjMean(e.mrsi),kt:sjIsKT(e),t:sjT(id,e,all),ab:sjAsym(e.asym_abstoss),br:sjAsym(e.asym_brems)};}).filter(function(x){return x.m!==null;});
+  var ent=all.filter(sjPl).map(function(e){return {e:e,m:sjMean(e.v),h:sjMean(e.werte),r:sjMean(e.mrsi),kt:sjIsKT(e),t:sjT(id,e,all),ab:sjAsym(e.asym_abstoss,'ab'),br:sjAsym(e.asym_brems,'br')};}).filter(function(x){return x.m!==null;});
   var st={list:ent,n:ent.length,T:{}};
   [1,2].forEach(function(t){
     var mo=ent.filter(function(x){return !x.kt&&x.t===t;});
@@ -3132,6 +3134,7 @@ function sjStats(id){
   ent.forEach(function(x,i){
     var pv=i>0?ent[i-1]:null;
     ['ab','br'].forEach(function(k){var a=x[k];if(a&&a.befund){a.wdh=!!(pv&&pv[k]&&pv[k].befund&&pv[k].side===a.side);}});
+    var b=x.br,pb=pv&&pv.br;if(b&&b.befund&&b.lvl!=='rot'&&b.pct>15&&pb&&pb.gleich&&pb.pct>15&&pb.side===b.side){b.lvl='rot';b.wdh=true;}
   });
   return st;
 }
