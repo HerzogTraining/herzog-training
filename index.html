@@ -21,19 +21,26 @@
   --bg:#E8E8E8;--surface:#FFFFFF;--border:#D8D8D8;--border2:#AAAAAA;
   --text:#111111;--muted:#555555;--hint:#888888;
   /* Orange Akzent (Primär) */
-  --teal-bg:#FFF0F0;--teal:#E8000F;--teal-dark:#A80000;
+  --teal-bg:#F4F4F4;--teal:#E8000F;--teal-dark:#A80000;
   /* Amber bleibt für Warnungen */
   --amber-bg:#FFF3CD;--amber:#E8000F;--amber-dark:#A80000;
   /* Rot für Fehler/Verletzt */
   --red-bg:#FCEAEA;--red:#C0392B;--red-dark:#7B241C;
-  --radius:10px;--radius-sm:6px;
+  --radius:4px;--radius-sm:3px;
   font-family:'DM Sans',sans-serif;
 }
 body{background:var(--bg);color:var(--text);min-height:100vh;}
 .wrap{max-width:720px;margin:0 auto;padding:1.5rem 1rem 4rem;}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid #E8000F;}
-.topbar h1{font-size:17px;font-weight:700;letter-spacing:-.01em;color:#111111;}
-.kw-tag{font-size:12px;color:#E8000F;background:#FFF0F0;padding:4px 10px;border-radius:20px;border:1px solid #E8000F;font-weight:600;}
+.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem;padding:10px 14px;background:#201E1F;border-bottom:4px solid #E8000F;border-radius:4px;}
+.topbar button{color:#ddd!important;border-color:#555!important;}
+.ht-brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+.ht-brand img{height:44px;width:auto;display:block;}
+.ht-brand .ht-name{font-size:19px;font-weight:800;letter-spacing:.06em;color:#E8000F;line-height:1;}
+.ht-brand .ht-sub{font-size:10px;letter-spacing:.18em;color:#9a9a9a;margin-top:3px;}
+.planview{width:100%;min-height:70px;font-size:13px;border-radius:3px;border:1px solid #CFCFCF;border-left:3px solid #E8000F;padding:8px 10px;font-family:'DM Mono',monospace;background:#fff;color:#555;white-space:pre-wrap;line-height:1.6;cursor:text;box-sizing:border-box;}
+.planview b{color:#000;font-weight:800;}
+.topbar h1{margin:0;}
+.kw-tag{font-size:12px;color:#fff;background:#E8000F;padding:4px 10px;border-radius:3px;border:none;font-weight:700;letter-spacing:.03em;}
 .tabs{display:flex;gap:3px;margin-bottom:1.25rem;background:var(--surface);border:2px solid #D8D8D8;border-radius:var(--radius);padding:3px;}
 .tab{flex:1;padding:7px 8px;font-size:13px;border-radius:var(--radius-sm);border:none;background:transparent;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;}
 .tab.active{background:#E8000F;color:#FFFFFF;font-weight:600;box-shadow:0 1px 4px rgba(212,80,10,.25);}
@@ -123,8 +130,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--border2);}
 .savebtn{width:100%;padding:10px;background:#E8000F;color:#FFFFFF;border:none;border-radius:var(--radius-sm);font-size:14px;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif;transition:opacity .15s;}
 .savebtn:hover{opacity:.85;}
 .savedok{text-align:center;font-size:13px;color:var(--teal);padding:6px;display:none;}
-.addbtn{display:flex;align-items:center;gap:6px;padding:10px;border-radius:var(--radius-sm);border:2px dashed #E8000F;background:#FFF5F5;color:#E8000F;font-size:13px;cursor:pointer;width:100%;justify-content:center;margin-bottom:1rem;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .15s;}
-.addbtn:hover{background:#FFF0F0;color:#A80000;}
+.addbtn{display:flex;align-items:center;gap:6px;padding:10px;border-radius:var(--radius-sm);border:2px dashed #E8000F;background:#FFFFFF;color:#E8000F;font-size:13px;cursor:pointer;width:100%;justify-content:center;margin-bottom:1rem;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .15s;}
+.addbtn:hover{background:#F4F4F4;color:#A80000;}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:100;}
 .modal{background:var(--surface);border-radius:var(--radius);padding:1.5rem;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,.18);}
 .modal h3{font-size:16px;font-weight:500;margin-bottom:1rem;}
@@ -203,7 +210,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--border2);}
 <div id="loading-overlay" class="loading-overlay">Lade Daten…</div>
 <div class="wrap">
   <div class="topbar">
-    <h1>Herzog Training</h1>
+    <div class="ht-brand"><img src="data:image/jpeg;base64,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" alt=""><div><h1 class="ht-name">HERZOG TRAINING</h1><div class="ht-sub">PLANUNG</div></div></div>
     <span class="kw-tag" id="kw-badge"></span>
     <span id="sync-dot" class="sync-dot" title="Sync-Status"></span>
     <span id="sync-label" style="font-size:11px;color:var(--muted);margin-left:4px;transition:opacity .5s;opacity:0;"></span>
@@ -276,7 +283,7 @@ function showPhasenVerwaltung(){
   }).join('');
   modal('<h3>Phasennamen verwalten</h3>'
     +'<div style="max-height:380px;overflow-y:auto;margin-bottom:10px;border:1px solid var(--border);border-radius:6px;padding:4px 8px;">'+items+'</div>'
-    +'<button onclick="showAddPhaseItem()" style="font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;width:100%;margin-bottom:8px;">+ Neue Phase hinzufügen</button>'
+    +'<button onclick="showAddPhaseItem()" style="font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;width:100%;margin-bottom:8px;">+ Neue Phase hinzufügen</button>'
     +'<div class="mbtns"><button onclick="closeM()">Schliessen</button></div>');
 }
 function showAddPhaseItem(){
@@ -1188,9 +1195,9 @@ function buildDokumente(a){
   }
   const listHtml=isOpen?(docs.length
     ?'<div style="background:#FFFFFF;border:1.5px solid #D0D0D0;border-radius:10px;overflow:hidden;margin-top:6px;">'+rows+'</div>'
-    +'<button onclick="showAddDok('+a.id+')" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;margin-top:6px;">+ Hinzufügen</button>'
+    +'<button onclick="showAddDok('+a.id+')" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;margin-top:6px;">+ Hinzufügen</button>'
     :'<div style="font-size:12px;color:var(--muted);margin-top:6px;">Noch keine Dokumente.</div>'
-    +'<button onclick="showAddDok('+a.id+')" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;margin-top:6px;">+ Hinzufügen</button>')
+    +'<button onclick="showAddDok('+a.id+')" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;margin-top:6px;">+ Hinzufügen</button>')
   :'';
   const badge=docs.length?'<span style="font-size:10px;background:#E8000F;color:#fff;border-radius:8px;padding:1px 6px;margin-left:6px;">'+docs.length+'</span>':'';
   return '<div style="margin-top:12px;">'
@@ -1306,7 +1313,7 @@ function buildWkList(a){
     return `<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);opacity:${isExcl?'.4':'1'};">
       <div style="width:18px;height:18px;background:${pc.bg};border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;color:${pc.c};flex-shrink:0;">${w.prio||'C'}</div>
       <div style="flex:1;font-size:13px;${isExcl?'text-decoration:line-through;':''}">${w.name} <span style="font-size:11px;color:var(--muted);">KW ${w.kw}/${w.yr}</span></div>
-      <button onclick="toggleWkExclude(${a.id},'${id}')" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid ${isExcl?'var(--teal)':'#E24B4A'};background:${isExcl?'var(--teal-bg)':'#FFF0F0'};color:${isExcl?'var(--teal)':'#E24B4A'};cursor:pointer;white-space:nowrap;">
+      <button onclick="toggleWkExclude(${a.id},'${id}')" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid ${isExcl?'var(--teal)':'#E24B4A'};background:${isExcl?'var(--teal-bg)':'#F4F4F4'};color:${isExcl?'var(--teal)':'#E24B4A'};cursor:pointer;white-space:nowrap;">
         ${isExcl?'+ Dabei':'– Raus'}
       </button>
     </div>`;
@@ -1892,7 +1899,7 @@ function planVidsHtml(txt){
     if(!u||seen.has(u))return;
     seen.add(u);
     const lbl=ln.length>38?ln.slice(0,36)+'…':ln;
-    h+='<a href="'+u+'" target="_blank" rel="noopener" style="font-size:11px;color:#E8000F;text-decoration:none;background:#FFF5F5;border:1px solid #F3C4C4;border-radius:5px;padding:2px 7px;white-space:nowrap;">▶ '+lbl.replace(/</g,'&lt;')+'</a>';
+    h+='<a href="'+u+'" target="_blank" rel="noopener" style="font-size:11px;color:#E8000F;text-decoration:none;background:#FFFFFF;border:1px solid #D0D0D0;border-radius:5px;padding:2px 7px;white-space:nowrap;">▶ '+lbl.replace(/</g,'&lt;')+'</a>';
     });
   });
   return h?'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">'+h+'</div>':'';
@@ -1900,7 +1907,51 @@ function planVidsHtml(txt){
 function updatePlanVids(taId){
   const ta=document.getElementById(taId);const box=document.getElementById('vids-'+taId);
   if(ta&&box)box.innerHTML=planVidsHtml(ta.value);
+  if(ta&&ta._pv&&ta.style.display==='none')planViewSync(ta);
 }
+var PLAN_TA_RE=/^(plan|plan2|plan3|pt1|pt2)-\d+$/;
+function planEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function planLineHtml(l){
+  var t=l.trim();if(!t)return planEsc(l);
+  if(/^(Sprung |Aufwärmen|Rumpf Standart|Pause|Danach|Kraftkreis|Runde|Jeder |Alle |Ziel|Hinweis|Achtung|Wichtig)/i.test(t))return planEsc(l);
+  var pre='';var m=t.match(/^(\d+\.\s+)(?=[A-Za-zÄÖÜäöü])/);
+  if(m){pre=m[1];t=t.slice(pre.length);}
+  else if(/^[\d\-–•*]/.test(t))return planEsc(l);
+  var cut=-1,strong=false;
+  var r=/(\s\d|\s\(\d|,|\s\/\s|\s\/$|\s–\s|\s-\s|:|\süber\s|\sje\s)/.exec(t);
+  if(r){cut=r.index;strong=true;}
+  else if(/\.$/.test(t)&&t.split(/\s+/).length<=7){cut=t.length-1;}
+  if(cut<=0)return planEsc(l);
+  var name=t.slice(0,cut),rest=t.slice(cut);
+  if(/\.$/.test(name)&&!/^\d+\.$/.test(name)){name=name.slice(0,-1);rest='.'+rest;}
+  if(!strong&&name.split(/\s+/).length>7)return planEsc(l);
+  var lead=l.match(/^\s*/)[0];
+  return planEsc(lead)+'<b>'+planEsc(pre+name)+'</b>'+planEsc(rest);
+}
+function planFmtHtml(t){return String(t).split('\n').map(planLineHtml).join('\n');}
+function planViewSync(ta){
+  if(!ta||!ta._pv)return;
+  ta._pv.innerHTML=ta.value.trim()?planFmtHtml(ta.value):'<span style="color:#aaa;">'+planEsc(ta.placeholder||'')+'</span>';
+}
+function planOpen(ta){
+  if(!ta||!ta._pv)return;
+  ta._pv.style.display='none';ta.style.display='';
+  if(typeof autoResize==='function')autoResize(ta);
+  ta.focus();
+}
+function planViewAttach(ta){
+  if(ta._pv||!PLAN_TA_RE.test(ta.id)||!ta.parentNode)return;
+  var v=document.createElement('div');v.className='planview';v.title='Klicken zum Bearbeiten';
+  v.addEventListener('click',function(e){e.stopPropagation();var sel=window.getSelection?String(window.getSelection()):'';if(sel.length)return;planOpen(ta);});
+  ta.parentNode.insertBefore(v,ta);ta._pv=v;
+  ta.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement===ta)return;planViewSync(ta);ta.style.display='none';v.style.display='';},150);});
+  planViewSync(ta);
+  if(document.activeElement!==ta)ta.style.display='none';else v.style.display='none';
+}
+var _pvPend=false;
+function planViewScan(){_pvPend=false;var l=document.querySelectorAll('textarea');for(var i=0;i<l.length;i++){if(!l[i]._pv&&PLAN_TA_RE.test(l[i].id))planViewAttach(l[i]);}}
+try{new MutationObserver(function(){if(_pvPend)return;_pvPend=true;setTimeout(planViewScan,0);}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+
 function sendPlanText(aid,field){
   const ta=document.getElementById(field+'-'+aid);
   const txt=ta?ta.value.trim():'';
@@ -1913,7 +1964,7 @@ function updateKatSelBar(){
   if(!bar)return;
   const n=window._kSel?window._kSel.size:0;
   if(!n){bar.innerHTML='';return;}
-  bar.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#FFF5F5;border:1.5px solid #E8000F;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px;">'
+  bar.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#FFFFFF;border:1.5px solid #E8000F;border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px;">'
     +'<b>'+n+' Übung'+(n===1?'':'en')+' ausgewählt</b>'
     +'<button class="primary" onclick="showSendUebungen()" style="font-size:12px;padding:5px 14px;border-radius:6px;cursor:pointer;">📤 Senden</button>'
     +'<button onclick="clearKatSel()" style="font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid var(--border2);background:none;color:var(--muted);cursor:pointer;">Auswahl leeren</button>'
@@ -2042,7 +2093,7 @@ function rKatalog(){
       +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">'
       +'<div class="kat-toggle" data-cat="'+ci+'" style="font-size:11px;font-weight:700;color:#E8000F;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;user-select:none;">'+(open?'▾ ':'▸ ')+cat+' <span style="color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0;">('+ubs.length+(q?' von '+orig.length:'')+')</span></div>'
       +'<div style="display:flex;gap:6px;">'
-      +'<button class="kat-add" data-ci="'+ci+'" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">+ Übung</button>'
+      +'<button class="kat-add" data-ci="'+ci+'" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">+ Übung</button>'
       +'<button class="kat-delcat" data-ci="'+ci+'" style="font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--border2);background:none;color:var(--muted);cursor:pointer;">✕</button>'
       +'</div></div>'
       +(open?'<div style="background:#FFFFFF;border:1.5px solid #D0D0D0;border-radius:10px;overflow:hidden;">'+rows+'</div>':'')
@@ -2188,7 +2239,7 @@ function showAddTrainingsVorlage(){
     <div style="display:flex;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
       <select id="m-tvcat${n}" style="flex:1;min-width:120px;font-size:12px;" onchange="tvCatChange(${n})"><option value="">Kategorie…</option>${catOpts}</select>
       <select id="m-tvueb${n}" style="flex:1;min-width:140px;font-size:12px;"><option value="">Übung…</option></select>
-      <button onclick="tvAddUebung(${n})" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">+ hinzufügen</button>
+      <button onclick="tvAddUebung(${n})" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">+ hinzufügen</button>
     </div>
     <textarea id="m-tvplan${n}" rows="4" style="width:100%;font-size:12px;resize:vertical;border-radius:6px;border:1px solid var(--teal);padding:7px 8px;font-family:'DM Mono',monospace;background:var(--teal-bg);color:var(--text);" placeholder="Training ${n} – Übungen und Beschreibung…"></textarea>
     `).join('')}
@@ -2232,7 +2283,7 @@ function showEditTrainingsVorlage(idx){
     <div style="display:flex;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
       <select id="m-tvcat${n}" style="flex:1;min-width:120px;font-size:12px;" onchange="tvCatChange(${n})"><option value="">Kategorie…</option>${catOpts}</select>
       <select id="m-tvueb${n}" style="flex:1;min-width:140px;font-size:12px;"><option value="">Übung…</option></select>
-      <button onclick="tvAddUebung(${n})" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">+ hinzufügen</button>
+      <button onclick="tvAddUebung(${n})" style="font-size:11px;padding:3px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">+ hinzufügen</button>
     </div>
     <textarea id="m-tvplan${n}" rows="4" style="width:100%;font-size:12px;resize:vertical;border-radius:6px;border:1px solid var(--teal);padding:7px 8px;font-family:'DM Mono',monospace;background:var(--teal-bg);color:var(--text);">${tv['training'+n]||''}</textarea>
     `).join('')}
@@ -2343,7 +2394,7 @@ function confUebungPicker(aid,planField){
   const detail=document.getElementById('m-updetail').value.trim();
   const line=ueb+(detail?' – '+detail:'');
   const ta=document.getElementById(planField+'-'+aid);
-  if(ta){ta.value=(ta.value?ta.value+'\n':'')+line;ta.focus();}
+  if(ta){ta.value=(ta.value?ta.value+'\n':'')+line;if(ta._pv){planViewSync(ta);planOpen(ta);}else ta.focus();}
   closeM();
   // Keep personal card open
   if(planField==='pt1'||planField==='pt2'){
@@ -2389,16 +2440,16 @@ function rPersonal(){
       const t1Block='<div style="margin-bottom:10px;" onclick="event.stopPropagation()">'
         +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">'
         +'<div style="font-size:10px;font-weight:700;color:#E8000F;text-transform:uppercase;">Training 1</div>'
-        +'<button onclick="event.stopPropagation();showUebungPicker('+k.id+',\'pt1\')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">+ &#220;bung</button>'
+        +'<button onclick="event.stopPropagation();showUebungPicker('+k.id+',\'pt1\')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">+ &#220;bung</button>'
         +'</div>'
-        +'<textarea id="pt1-'+k.id+'" rows="4" style="width:100%;font-size:13px;resize:none;min-height:70px;border-radius:6px;border:1px solid #E8000F;padding:8px 10px;background:#FFF0F0;color:#111111;white-space:pre-wrap;line-height:1.6;" placeholder="Training 1..." oninput="autoResize(this);autoSavePT('+k.id+')">'+plan1+'</textarea>'
+        +'<textarea id="pt1-'+k.id+'" rows="4" style="width:100%;font-size:13px;resize:none;min-height:70px;border-radius:6px;border:1px solid #E8000F;padding:8px 10px;background:#F4F4F4;color:#111111;white-space:pre-wrap;line-height:1.6;" placeholder="Training 1..." oninput="autoResize(this);autoSavePT('+k.id+')">'+plan1+'</textarea>'
         +'</div>';
       const t2Block='<div style="margin-bottom:10px;" onclick="event.stopPropagation()">'
         +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">'
         +'<div style="font-size:10px;font-weight:700;color:#E8000F;text-transform:uppercase;">Training 2</div>'
-        +'<button onclick="event.stopPropagation();showUebungPicker('+k.id+',\'pt2\')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">+ &#220;bung</button>'
+        +'<button onclick="event.stopPropagation();showUebungPicker('+k.id+',\'pt2\')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">+ &#220;bung</button>'
         +'</div>'
-        +'<textarea id="pt2-'+k.id+'" rows="4" style="width:100%;font-size:13px;resize:none;min-height:70px;border-radius:6px;border:1px solid #E8000F;padding:8px 10px;background:#FFF0F0;color:#111111;white-space:pre-wrap;line-height:1.6;" placeholder="Training 2..." oninput="autoResize(this);autoSavePT('+k.id+')">'+plan2+'</textarea>'
+        +'<textarea id="pt2-'+k.id+'" rows="4" style="width:100%;font-size:13px;resize:none;min-height:70px;border-radius:6px;border:1px solid #E8000F;padding:8px 10px;background:#F4F4F4;color:#111111;white-space:pre-wrap;line-height:1.6;" placeholder="Training 2..." oninput="autoResize(this);autoSavePT('+k.id+')">'+plan2+'</textarea>'
         +'</div>';
       const notizBlock='<div onclick="event.stopPropagation()">'
         +'<div style="font-size:11px;font-weight:600;color:#555555;text-transform:uppercase;margin:8px 0 3px;">Notizen</div>'
@@ -2715,7 +2766,7 @@ function ptWorkoutsBlock(k){
   let h='<div style="margin-top:1rem;" '+st+'>'
     +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">'
     +'<div style="font-size:10px;font-weight:700;color:#E8000F;text-transform:uppercase;">&#127947; Workouts</div>'
-    +'<button onclick="event.stopPropagation();ptWorkoutAdd('+k.id+')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">+ Workout</button>'
+    +'<button onclick="event.stopPropagation();ptWorkoutAdd('+k.id+')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">+ Workout</button>'
     +'</div>';
   if(!list.length)h+='<div style="font-size:12px;color:#555555;">Noch keine Workouts.</div>';
   list.forEach(w=>{
@@ -2886,7 +2937,7 @@ function rUebersicht(){
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px;">
           <div class="slabel" style="margin:0;">Training KW ${vkw} / ${vyr}</div>
-          <button onclick="showLoadTrainingsVorlage(${a.id})" style="font-size:11px;padding:4px 12px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;font-weight:600;">📋 Vorlage laden</button>
+          <button onclick="showLoadTrainingsVorlage(${a.id})" style="font-size:11px;padding:4px 12px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;font-weight:600;">📋 Vorlage laden</button>
           <button onclick="showCopyToSport(${a.id})" style="font-size:11px;padding:4px 12px;border-radius:6px;border:1px solid #185FA5;background:#F0F6FC;color:#185FA5;cursor:pointer;font-weight:600;margin-left:6px;">👥 An Sportart kopieren</button>
         </div>
         ${(()=>{
@@ -2902,9 +2953,9 @@ function rUebersicht(){
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
                 <div style="font-size:10px;font-weight:700;color:#E8000F;text-transform:uppercase;letter-spacing:.07em;">${lbl}</div>
                 <div style="display:flex;gap:4px;">
-                  <button onclick="showUebungPicker(${a.id},'${planIds[i]}')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">+ Übung</button>
-                  <button onclick="startVoiceInput(${a.id},'${planIds[i]}')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;" title="Spracheingabe">🎤</button>
-                  <button onclick="sendPlanText(${a.id},'${planIds[i]}')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;" title="Dieses Training mit Videos senden">📤</button>
+                  <button onclick="showUebungPicker(${a.id},'${planIds[i]}')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">+ Übung</button>
+                  <button onclick="startVoiceInput(${a.id},'${planIds[i]}')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;" title="Spracheingabe">🎤</button>
+                  <button onclick="sendPlanText(${a.id},'${planIds[i]}')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;" title="Dieses Training mit Videos senden">📤</button>
                 </div>
               </div>
               <textarea id="${planIds[i]}-${a.id}" rows="4" style="width:100%;font-size:13px;resize:vertical;min-height:70px;border-radius:6px;border:1px solid var(--teal);padding:8px 10px;font-family:'DM Mono',monospace;background:var(--teal-bg);color:var(--text);white-space:pre-wrap;line-height:1.6;" placeholder="${lbl} – Übungen…" oninput="updatePlanVids(this.id)">${plans[i]}</textarea>
@@ -3890,12 +3941,12 @@ function rUebersicht(){
       </div>
       ${calHtml}
       <a href="webcal://fzgdhxlvinsyvojbffku.supabase.co/functions/v1/wettkaempfe-ical" style="display:block;margin-top:8px;width:100%;font-size:12px;padding:6px;border-radius:6px;border:1px solid #1D9E75;background:#F0FBF7;color:#1D9E75;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box;">🔗 Kalender abonnieren (live)</a>
-      <button onclick="exportIcal()" style="margin-top:6px;width:100%;font-size:12px;padding:6px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">📅 iCal Export (einmalig)</button>
+      <button onclick="exportIcal()" style="margin-top:6px;width:100%;font-size:12px;padding:6px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">📅 iCal Export (einmalig)</button>
     </div>
   </div>`;
   const _sports=[];sortA().forEach(x=>{if(x.sport&&_sports.indexOf(x.sport)<0)_sports.push(x.sport);});
   if(_dwTab!=='anstehend'&&_sports.indexOf(_dwTab)<0)_dwTab='anstehend';
-  const _tabBtn=(k,l)=>{const act=_dwTab===k;return '<button data-dwtab="'+tbEsc(k)+'" onclick="dwTab(this.getAttribute(\'data-dwtab\'))" style="font-size:13px;padding:6px 14px;border-radius:18px;cursor:pointer;font-weight:600;border:1.5px solid '+(act?'#E8000F':'#D0D0D0')+';background:'+(act?'#E8000F':'#fff')+';color:'+(act?'#fff':'var(--text)')+';">'+l+'</button>';};
+  const _tabBtn=(k,l)=>{const act=_dwTab===k;return '<button data-dwtab="'+tbEsc(k)+'" onclick="dwTab(this.getAttribute(\'data-dwtab\'))" style="font-size:13px;padding:6px 14px;border-radius:3px;cursor:pointer;font-weight:600;border:1.5px solid '+(act?'#E8000F':'#D0D0D0')+';background:'+(act?'#E8000F':'#fff')+';color:'+(act?'#fff':'var(--text)')+';">'+l+'</button>';};
   const _tabBar='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--border2);">'
     +_tabBtn('anstehend','📅 Was steht an')
     +_sports.map(sp=>_tabBtn(sp,tbEsc(sp)+' <span style="font-weight:400;opacity:.75;">'+S.athleten.filter(x=>x.sport===sp).length+'</span>')).join('')
@@ -4002,8 +4053,8 @@ function rUebersicht(){
         trainingHtml+='<div style="margin-bottom:10px;">'
           +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">'
           +'<div style="font-size:10px;font-weight:700;color:#E8000F;text-transform:uppercase;">'+lbl+'</div>'
-          +'<div style="display:flex;gap:4px;"><button onclick="showUebungPicker('+a.id+',\''+planIds[i]+'\')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">+ Übung</button>'
-          +'<button onclick="sendPlanText('+a.id+',\''+planIds[i]+'\')" title="Dieses Training mit Videos senden" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;">📤</button></div>'
+          +'<div style="display:flex;gap:4px;"><button onclick="showUebungPicker('+a.id+',\''+planIds[i]+'\')" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">+ Übung</button>'
+          +'<button onclick="sendPlanText('+a.id+',\''+planIds[i]+'\')" title="Dieses Training mit Videos senden" style="font-size:10px;padding:2px 8px;border-radius:5px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;">📤</button></div>'
           +'</div>'
           +'<textarea id="'+planIds[i]+'-'+a.id+'" rows="4" style="width:100%;font-size:13px;resize:none;min-height:70px;border-radius:6px;border:1px solid var(--teal);padding:8px 10px;font-family:\'DM Mono\',monospace;background:var(--teal-bg);color:var(--text);white-space:pre-wrap;line-height:1.6;" placeholder="'+lbl+'…" oninput="autoResize(this);autoSaveN('+a.id+');updatePlanVids(this.id)">'+plans[i]+'</textarea>'
           +'<div id="vids-'+planIds[i]+'-'+a.id+'">'+planVidsHtml(plansRaw[i])+'</div>'
@@ -4052,7 +4103,7 @@ function rUebersicht(){
           <div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 6px;">
             <div class="slabel" style="margin:0;">Training KW ${vkw} / ${vyr}</div>
             <div>
-            <button onclick="showLoadTrainingsVorlage(${a.id})" style="font-size:11px;padding:4px 12px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;font-weight:600;">📋 Vorlage laden</button>
+            <button onclick="showLoadTrainingsVorlage(${a.id})" style="font-size:11px;padding:4px 12px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;font-weight:600;">📋 Vorlage laden</button>
             <button onclick="showCopyToSport(${a.id})" style="font-size:11px;padding:4px 12px;border-radius:6px;border:1px solid #185FA5;background:#F0F6FC;color:#185FA5;cursor:pointer;font-weight:600;margin-left:6px;">👥 An Sportart kopieren</button>
             </div>
           </div>
@@ -4064,7 +4115,7 @@ function rUebersicht(){
           </div>
         </div>`;
     }
-    const cardBg=a.verletzt?'#FFF5F5':p.f+'22';
+    const cardBg=a.verletzt?'#FFEDED':p.f+'22';
     const cardBorder=isODW?'#E8000F':a.verletzt?'#E8000F20':'#D0D0D0';
     athletCards+=`<div id="acard-${a.id}" data-aid="${a.id}" onclick="togDW(${a.id})" style="background:${cardBg};border:2px solid ${cardBorder};border-radius:10px;padding:8px 10px;cursor:pointer;position:relative;">
       <div style="display:flex;align-items:center;gap:6px;">
@@ -5512,7 +5563,7 @@ Nutze exakt die Namen aus dem Katalog wenn möglich. Nur die Übungsliste, sonst
     if(ta){
       const existing=ta.value.trim();
       ta.value=existing?(existing+'\n'+result.trim()):result.trim();
-      autoResize(ta);
+      autoResize(ta);planViewSync(ta);
     }
   }catch(e){
     alert('Fehler bei der KI-Verarbeitung: '+e.message);
@@ -5609,7 +5660,7 @@ function rIdeen(){
     h+=`<div style="margin-bottom:24px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:16px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <h3 style="font-size:15px;font-weight:700;">${sport}</h3>
-        <button onclick="addIdee('${sport}')" style="font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFF5F5;color:#E8000F;cursor:pointer;font-weight:600;">+ Idee</button>
+        <button onclick="addIdee('${sport}')" style="font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid #E8000F;background:#FFFFFF;color:#E8000F;cursor:pointer;font-weight:600;">+ Idee</button>
       </div>`;
     if(!entries.length){
       h+='<div style="font-size:12px;color:var(--muted);padding:8px 0;">Noch keine Ideen notiert.</div>';
