@@ -1871,6 +1871,16 @@ function videoForLine(line){
   });
   return best?vids[best]:null;
 }
+// «Warum» pro Training: interne Begründung, nur für Tommy (nie PDF/Senden/Kopieren)
+function warumField(pf){return pf==='plan'?'warum':pf==='plan2'?'warum2':'warum3';}
+function warumBoxHtml(aid,pf,txt){
+  const esc=String(txt||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const hat=!!String(txt||'').trim();
+  return '<details onclick="event.stopPropagation()" style="margin-top:4px;"'+(hat?'':'')+'>'
+    +'<summary onclick="event.stopPropagation()" style="cursor:pointer;font-size:11px;font-weight:600;color:'+(hat?'#185FA5':'var(--muted)')+';list-style:none;user-select:none;">💡 Warum'+(hat?'':' (leer)')+' <span style="font-weight:400;color:var(--muted);">· nur für dich</span></summary>'
+    +'<textarea id="warum-'+pf+'-'+aid+'" rows="4" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()" oninput="autoResize(this);autoSaveN('+aid+')" style="width:100%;margin-top:4px;font-size:12px;resize:vertical;min-height:60px;border-radius:6px;border:1px solid #185FA5;padding:7px 10px;font-family:\'DM Sans\',sans-serif;background:#F0F6FC;color:#0C2D4F;white-space:pre-wrap;line-height:1.5;" placeholder="Warum ist dieses Training so geplant?">'+esc+'</textarea>'
+    +'</details>';
+}
 function planVidsHtml(txt){
   if(!txt||!txt.trim())return '';
   const seen=new Set();let h='';
@@ -2899,6 +2909,7 @@ function rUebersicht(){
               </div>
               <textarea id="${planIds[i]}-${a.id}" rows="4" style="width:100%;font-size:13px;resize:vertical;min-height:70px;border-radius:6px;border:1px solid var(--teal);padding:8px 10px;font-family:'DM Mono',monospace;background:var(--teal-bg);color:var(--text);white-space:pre-wrap;line-height:1.6;" placeholder="${lbl} – Übungen…" oninput="updatePlanVids(this.id)">${plans[i]}</textarea>
               <div id="vids-${planIds[i]}-${a.id}">${planVidsHtml(plansRaw[i])}</div>
+              ${warumBoxHtml(a.id,planIds[i],woche[warumField(planIds[i])]||'')}
             </div>`;
           });
           out+=`<div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:8px 0 3px;">Notizen nach Training</div>
@@ -3872,6 +3883,7 @@ function rUebersicht(){
           +'</div>'
           +'<textarea id="'+planIds[i]+'-'+a.id+'" rows="4" style="width:100%;font-size:13px;resize:none;min-height:70px;border-radius:6px;border:1px solid var(--teal);padding:8px 10px;font-family:\'DM Mono\',monospace;background:var(--teal-bg);color:var(--text);white-space:pre-wrap;line-height:1.6;" placeholder="'+lbl+'…" oninput="autoResize(this);autoSaveN('+a.id+');updatePlanVids(this.id)">'+plans[i]+'</textarea>'
           +'<div id="vids-'+planIds[i]+'-'+a.id+'">'+planVidsHtml(plansRaw[i])+'</div>'
+          +warumBoxHtml(a.id,planIds[i],woche[warumField(planIds[i])]||'')
           +'</div>';
       });
       trainingHtml+='<button onclick="event.stopPropagation();showPdfSend('+a.id+')" style="width:100%;margin:4px 0 6px;font-size:13px;font-weight:600;padding:9px 12px;border-radius:8px;border:1.5px solid #E8000F;background:#E8000F;color:#fff;cursor:pointer;">📲 Plan als PDF senden</button>';
@@ -5639,6 +5651,10 @@ function saveN(id){
     if(plan2Ta)a.wochen[key].plan2=plan2Ta.value;
     const plan3Ta=document.getElementById('plan3-'+id);
     if(plan3Ta)a.wochen[key].plan3=plan3Ta.value;
+    ['plan','plan2','plan3'].forEach(function(pf){
+      const wt=document.getElementById('warum-'+pf+'-'+id);
+      if(wt){const wf=warumField(pf);if(wt.value.trim())a.wochen[key][wf]=wt.value;else delete a.wochen[key][wf];}
+    });
     const bt=document.getElementById('beachten-'+id);
     if(bt)a.letzteNotiz=bt.value.trim()||null;
   }
