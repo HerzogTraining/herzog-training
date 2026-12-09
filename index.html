@@ -3253,7 +3253,17 @@ function sjHinweis(x){
   else if(x.stufe==='orange'||x.rstufe==='orange')t.unshift('Deutlich tiefer als sonst.');
   return t.length?t.join(' '):'ok';
 }
-var _sjHeuteOpen={};
+var _sjHeuteOpen={},_sjJetztOpen={};
+function sjSprungTab(e){
+  var w=sjNum(e.werte),v=sjNum(e.v),r=sjNum(e.mrsi),b=sjNum(e.asym_brems),a=sjNum(e.asym_abstoss);
+  var n=Math.max(w.length,v.length);if(!n)return '';
+  var f=function(x,d){return x===undefined||x===null||isNaN(x)?'–':Number(x).toFixed(d);};
+  var as=function(x){if(x===undefined||x===null||isNaN(x))return '–';x=Number(x);return Math.abs(x).toFixed(1)+' % '+(x>0?'li':(x<0?'re':''));};
+  var c='padding:2px 6px;text-align:right;white-space:nowrap;';
+  var t='<table style="border-collapse:collapse;font-size:12px;margin-top:6px;width:100%;"><tr style="color:var(--muted);font-size:10px;"><td style="'+c+'text-align:left;">Sprung</td><td style="'+c+'">Höhe</td><td style="'+c+'">Absprung</td><td style="'+c+'">mRSI</td><td style="'+c+'">Bremsen schwächer</td><td style="'+c+'">Abstoss schwächer</td></tr>';
+  for(var i=0;i<n;i++){t+='<tr style="border-top:1px solid var(--border2);"><td style="'+c+'text-align:left;">'+(i+1)+'</td><td style="'+c+'">'+f(w[i],1)+' cm</td><td style="'+c+'font-weight:700;">'+f(v[i],2)+' m/s</td><td style="'+c+'">'+f(r[i],2)+'</td><td style="'+c+'">'+as(b[i])+'</td><td style="'+c+'">'+as(a[i])+'</td></tr>';}
+  return t+'</table>';
+}
 // «Jetzt im Training»: Athleten aus der letzten Sprungdatei-Runde (eingetragen innerhalb 60 Min. vor dem neuesten Eintrag von heute)
 function sjJetztIds(heute){
   var td=_sj.filter(function(e){return e.datum===heute&&sjPl(e)&&e.athlet_id!=null&&e.created_at;});
@@ -3282,12 +3292,14 @@ function sjJetztHtml(heute,ids){
       sub='Absprung zum letzten Training '+x.t+' ('+spDE(pv.e.datum)+')';
     }
     var hw=x.kt?'':sjHinweis(x);
-    cards+='<div style="border:1px solid var(--border2);border-left:5px solid '+spFarbe(id)+';border-radius:10px;padding:8px 10px;background:var(--surface,#fff);">'
+    var op=!!_sjJetztOpen[id];
+    cards+='<div onclick="event.stopPropagation();_sjJetztOpen['+id+']=!_sjJetztOpen['+id+'];sjPaintHeute()" title="Klicken: alle Sprünge anzeigen" style="cursor:pointer;'+(op?'grid-column:1/-1;':'')+'border:1px solid var(--border2);border-left:5px solid '+spFarbe(id)+';border-radius:10px;padding:8px 10px;background:var(--surface,#fff);">'
       +'<div style="font-size:15px;font-weight:700;">'+nm+'</div>'
       +'<div style="font-size:30px;font-weight:800;line-height:1.15;color:'+col+';">'+big+'</div>'
       +'<div style="font-size:11px;color:var(--muted);">'+sub+'</div>'
       +'<div style="font-size:13px;margin-top:3px;"><strong>'+x.m.toFixed(2)+' m/s</strong>'+(pv&&!x.kt?' <span style="color:var(--muted);">(vorher '+pv.m.toFixed(2)+')</span>':'')+'</div>'
       +(hw?'<div style="font-size:12px;margin-top:3px;'+(hw==='ok'?'color:#1D7A55;':'color:#9A4A00;font-weight:600;')+'">'+(hw==='ok'?'Seiten ok':tbEsc(hw))+'</div>':'')
+      +(op?sjSprungTab(x.e):'<div style="font-size:10px;color:var(--muted);margin-top:3px;">▸ alle Sprünge</div>')
       +'</div>';
     if(!x.kt){var verl=st.list.filter(function(y){return !y.kt&&y.t===x.t;}).slice(-6);ser.push({name:a?a.name:(x.e.athlet_name||''),col:spFarbe(id),pts:verl.map(function(y){return {d:y.e.datum,v:y.m};})});}
   });
