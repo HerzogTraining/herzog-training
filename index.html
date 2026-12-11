@@ -3463,10 +3463,14 @@ function spBuild(id,athlet){
   if(!athlet){[1,2].forEach(function(t){var B=st.T[t];if(B.base!==null&&!B.vorl&&(t===1||multi)){lines.push({v:B.base,col:SJ_TCOL[t],label:'Basis'+(multi?' T'+t:'')});lines.push({v:B.base*(1-B.grenze/100),col:'#C0392B',dash:1,label:'Grenze'+(multi?' T'+t:'')});}});}
   h+=spCard('Absprunggeschwindigkeit','m/s, Mittel der Sprünge. Je höher, desto explosiver der Absprung.',spChart(ser,lines,2,'m/s'));
   // Höhe
-  var hs=[{name:'Sprunghöhe',col:'#2C4A6B',pts:cmj.filter(function(x){return x.h!==null;}).map(function(x){return {d:x.e.datum,v:x.h,kt:x.kt};})}];
+  var hs=[{name:multi?'Training 1':'Sprunghöhe',col:SJ_TCOL[1],pts:t1.filter(function(x){return x.h!==null;}).map(function(x){return {d:x.e.datum,v:x.h};})}];
+  if(multi)hs.push({name:'Training 2',col:SJ_TCOL[2],pts:t2.filter(function(x){return x.h!==null;}).map(function(x){return {d:x.e.datum,v:x.h};})});
+  hs.push({name:'',col:'#5B6573',pts:kt.filter(function(x){return x.h!==null;}).map(function(x){return {d:x.e.datum,v:x.h,kt:1};})});
   h+=spCard('Sprunghöhe','cm, Mittel der Sprünge.',spChart(hs,[],1,'cm'));
   // mRSI
-  var rs=[{name:'Explosivität (mRSI)',col:'#1D7A55',pts:cmj.filter(function(x){return x.r!==null;}).map(function(x){return {d:x.e.datum,v:x.r,kt:x.kt};})}];
+  var rs=[{name:multi?'Training 1':'Explosivität (mRSI)',col:SJ_TCOL[1],pts:t1.filter(function(x){return x.r!==null;}).map(function(x){return {d:x.e.datum,v:x.r};})}];
+  if(multi)rs.push({name:'Training 2',col:SJ_TCOL[2],pts:t2.filter(function(x){return x.r!==null;}).map(function(x){return {d:x.e.datum,v:x.r};})});
+  rs.push({name:'',col:'#5B6573',pts:kt.filter(function(x){return x.r!==null;}).map(function(x){return {d:x.e.datum,v:x.r,kt:1};})});
   h+=spCard('Explosivität (mRSI)','Sprunghöhe geteilt durch die Zeit bis zum Absprung. Höher heisst: hoch und schnell.',spChart(rs,[],2,''));
   // Körpergewicht
   var kgp=[];var tk=(a.tests||{}).koerpergewicht;
